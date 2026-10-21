@@ -1,0 +1,9 @@
+# 生产环境配置（示例/假数据，可安全提交）
+# 真实信息通过环境变量注入：DB_URL / DB_USER / DB_PASSWORD
+# 启用方式：application.yml 中 spring.profiles.active 改为 prod，
+#           或启动时设置环境变量 SPRING_PROFILES_ACTIVE=prod
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:mysql://prod-db.example.com:3306/kb_ticket?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai}
+    username: ${DB_USER:prod_user}
+    password: ${DB_PASSWORD:change-me}
