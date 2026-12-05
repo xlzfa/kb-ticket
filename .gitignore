@@ -37,3 +37,10 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### 前端构建 ###
+frontend/node_modules/
+frontend/dist/
+# 由 `npm run build:static` 生成，随 jar 打包，但不必入库
+src/main/resources/static/index.html
+src/main/resources/static/assets/

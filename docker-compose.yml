@@ -1,0 +1,21 @@
+services:
+  kb-ticket:
+    build: .
+    image: kb-ticket:latest
+    container_name: kb-ticket
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      TZ: Asia/Shanghai
+      DB_URL: ${DB_URL}
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      JAVA_OPTS: ${JAVA_OPTS:--Xms256m -Xmx512m}
+    # 让容器内可以用 host.docker.internal 访问宿主机上的 MySQL
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    # 以后接入文件落盘时打开这个挂载
+    # volumes:
+    #   - /data/kb-ticket/uploads:/data/uploads

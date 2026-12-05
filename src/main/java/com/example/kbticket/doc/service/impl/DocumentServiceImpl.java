@@ -12,7 +12,10 @@ public class DocumentServiceImpl extends ServiceImpl<DocumentMapper, Document> i
     @Override
     public Document upload(MultipartFile file) {
 
-
+        System.out.println(file.getName());
+        System.out.println(file.getContentType());
+        System.out.println(file.getOriginalFilename());
+        System.out.println(file.getSize());
 
         return null;
 

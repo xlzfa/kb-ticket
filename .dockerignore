@@ -1,0 +1,11 @@
+.git
+.idea
+.mvn
+frontend/node_modules
+frontend/dist
+target/classes
+target/generated-sources
+target/maven-status
+target/test-classes
+*.iml
+*.log
